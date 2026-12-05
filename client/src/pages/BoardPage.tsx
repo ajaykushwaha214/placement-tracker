@@ -1,26 +1,21 @@
+import { useState } from 'react'
 import { mockApplications } from '../data/mockApplications'
 import { STAGES } from '../constants/stages'
+import StageColumn from '../components/StageColumn'
+import type { Application } from '../types/models'
 
 export default function BoardPage() {
+  const [applications] = useState<Application[]>(mockApplications)
+
   return (
     <div className="board">
-      {STAGES.map((stage) => {
-        const apps = mockApplications.filter((a) => a.stage === stage.key)
-        return (
-          <section key={stage.key} className="column">
-            <h2>
-              {stage.label} ({apps.length})
-            </h2>
-            {apps.map((a) => (
-              <article key={a.id} className="card">
-                <h3>{a.company}</h3>
-                <p>{a.role}</p>
-                {a.deadline && <small>Deadline: {a.deadline}</small>}
-              </article>
-            ))}
-          </section>
-        )
-      })}
+      {STAGES.map((stage) => (
+        <StageColumn
+          key={stage.key}
+          label={stage.label}
+          applications={applications.filter((a) => a.stage === stage.key)}
+        />
+      ))}
     </div>
   )
 }
