@@ -1,18 +1,14 @@
 import { useState } from 'react'
-import type { Application, ApplicationChanges, Stage } from '../types/models'
+import type { Application, Stage } from '../types/models'
 import { STAGES } from '../constants/stages'
+import { useApplications } from '../hooks/useApplications'
 
 type Props = {
   application: Application
-  onUpdate: (id: string, changes: ApplicationChanges) => void
-  onDelete: (id: string) => void
 }
 
-export default function ApplicationCard({
-  application,
-  onUpdate,
-  onDelete,
-}: Props) {
+export default function ApplicationCard({ application }: Props) {
+  const { updateApplication, deleteApplication } = useApplications()
   const [isEditing, setIsEditing] = useState(false)
   const [company, setCompany] = useState(application.company)
   const [role, setRole] = useState(application.role)
@@ -27,7 +23,7 @@ export default function ApplicationCard({
 
   function save() {
     if (!company.trim() || !role.trim()) return
-    onUpdate(application.id, {
+    updateApplication(application.id, {
       company: company.trim(),
       role: role.trim(),
       deadline: deadline || undefined,
@@ -36,8 +32,8 @@ export default function ApplicationCard({
   }
 
   function remove() {
-    if (window.confirm('Delete ' + application.company + '?')) {
-      onDelete(application.id)
+    if (window.confirm(`Delete ${application.company}?`)) {
+      deleteApplication(application.id)
     }
   }
 
@@ -70,7 +66,9 @@ export default function ApplicationCard({
         <select
           value={application.stage}
           onChange={(e) =>
-            onUpdate(application.id, { stage: e.target.value as Stage })
+            updateApplication(application.id, {
+              stage: e.target.value as Stage,
+            })
           }
         >
           {STAGES.map((s) => (

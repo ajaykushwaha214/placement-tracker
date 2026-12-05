@@ -74,7 +74,6 @@ main {
   color: #52606d;
 }
 
-
 .add-form {
   display: flex;
   flex-wrap: wrap;
@@ -138,4 +137,95 @@ main {
 .card-actions button.danger {
   background: #dc2626;
   border-color: #dc2626;
+}
+
+/* Session 5 */
+.board-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.reset {
+  padding: 8px 12px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2933;
+  cursor: pointer;
+}
+
+.empty {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #7b8794;
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 110px;
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.stat strong {
+  font-size: 1.5rem;
+}
+
+.stat span {
+  font-size: 0.8rem;
+  color: #52606d;
+}
+
+.bars {
+  max-width: 480px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.bar-label {
+  width: 80px;
+  font-size: 0.85rem;
+}
+
+.bar-track {
+  flex: 1;
+  height: 12px;
+  background: #e4e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #2563eb;
+}
+
+.bar-count {
+  width: 24px;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.deadlines {
+  padding-left: 18px;
+}
+
+.deadlines li {
+  margin-bottom: 4px;
 }
