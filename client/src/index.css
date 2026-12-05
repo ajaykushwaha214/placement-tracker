@@ -97,3 +97,45 @@ main {
   color: #fff;
   cursor: pointer;
 }
+
+.card input {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 6px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.card-actions select,
+.card-actions button {
+  padding: 4px 8px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.card-actions select {
+  background: #fff;
+  color: #1f2933;
+}
+
+.card-actions button.secondary {
+  background: #fff;
+  color: #1f2933;
+}
+
+.card-actions button.danger {
+  background: #dc2626;
+  border-color: #dc2626;
+}

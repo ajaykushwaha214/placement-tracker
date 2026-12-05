@@ -37,3 +37,5 @@ export interface StageChange {
   to: Stage;
   changedAt: string;
 }
+
+export type ApplicationChanges = Partial<Omit<Application, 'id'>>
